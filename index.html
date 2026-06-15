@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sistem Profil Pelajar menggunakan HTML dan JavaScript">
+<title>Sistem Profil Pelajar</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:550px;
+    background:#ffffff;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#0056b3;
+    margin-bottom:20px;
+}
+
+fieldset{
+    border:2px solid #0056b3;
+    border-radius:8px;
+    padding:20px;
+}
+
+legend{
+    font-weight:bold;
+    color:#0056b3;
+    padding:0 10px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+input:focus,
+select:focus{
+    outline:2px solid #0056b3;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    border-radius:5px;
+    background:#0056b3;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#003d80;
+}
+
+#output{
+    margin-top:20px;
+    padding:15px;
+    background:#eef4ff;
+    border-left:5px solid #0056b3;
+    border-radius:5px;
+}
+
+#output h3{
+    margin-bottom:10px;
+    color:#0056b3;
+}
+
+#output p{
+    margin:5px 0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Sistem Profil Pelajar</h1>
+
+<form>
+
+<fieldset>
+
+<legend>Maklumat Pelajar</legend>
+
+<label for="nama">Nama Pelajar</label>
+<input
+type="text"
+id="nama"
+name="nama"
+required
+autocomplete="name">
+
+<label for="program">Program</label>
+<select
+id="program"
+name="program"
+required>
+
+<option value="">-- Pilih Program --</option>
+<option value="Multimedia">Multimedia</option>
+<option value="Rangkaian">Rangkaian</option>
+<option value="CADD">CADD</option>
+<option value="Perisian">Perisian</option>
+
+</select>
+
+<label for="email">E-mel</label>
+<input
+type="email"
+id="email"
+name="email"
+required
+autocomplete="email">
+
+<button type="button" onclick="paparMaklumat()">
+Papar Maklumat
+</button>
+
+</fieldset>
+
+</form>
+
+<div
+id="output"
+aria-live="polite"
+role="status">
+</div>
+
+</div>
+
+<script>
+
+function paparMaklumat(){
+
+    const nama = document.getElementById("nama").value.trim();
+    const program = document.getElementById("program").value;
+    const email = document.getElementById("email").value.trim();
+
+    if(nama === "" || program === "" || email === ""){
+        alert("Sila lengkapkan semua maklumat.");
+        return;
+    }
+
+    document.getElementById("output").innerHTML = `
+        <h3>Maklumat Pelajar</h3>
+        <p><strong>Nama:</strong> ${nama}</p>
+        <p><strong>Program:</strong> ${program}</p>
+        <p><strong>E-mel:</strong> ${email}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
